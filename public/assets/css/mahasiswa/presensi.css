@@ -1,0 +1,1948 @@
+:root {
+    --primary: #1565B8;
+    --white: #ffffff;
+    --bg: #F5F7FA;
+    --text: #111827;
+    --soft: #64748B;
+    --border: #E2E8F0;
+    --success: #22C55E;
+    --danger: #DC2626;
+    --warning: #FACC15;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* 1. Pastikan container utama adalah flex row */
+.container {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 2. Sidebar: Paksa tetap di kiri dan tidak menutupi main-content */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh; /* Memaksa tinggi selalu setinggi layar */
+    background: var(--primary);
+    color: white;
+    
+    /* PERUBAHAN UTAMA DI SINI */
+    position: fixed; /* Mengunci posisi sidebar di layar */
+    top: 0;
+    left: 0;
+    z-index: 99999 !important;
+    
+    transition: all .3s ease;
+    overflow-y: auto; /* Jika menu terlalu banyak, sidebar bisa di-scroll mandiri */
+}
+
+.sidebar.collapsed {
+    width: 80px;
+    min-width: 80px;
+}
+
+/* 3. Main Content: Paksa agar tidak tertimpa sidebar */
+.main-content {
+    flex: 1 !important;
+    padding: 30px !important;
+    background-color: #f8fafc;
+    
+    /* PERUBAHAN UTAMA DI SINI */
+    margin-left: 250px; /* Jarak pas seukuran lebar sidebar normal */
+    width: calc(100% - 250px) !important; 
+    transition: all .3s ease; /* Biar smooth saat sidebar mengecil */
+}
+
+/* Efek saat sidebar mengecil, main-content ikut bergeser ke kiri */
+.sidebar.collapsed + .main-content {
+    margin-left: 80px; /* Jarak pas seukuran lebar sidebar collapsed */
+    width: calc(100% - 80px) !important;
+}
+
+/* --- Sisa kode Anda ke bawah (Bagian 4, Avatar, Profile, dll.) TETAP SAMA --- */
+.header {
+    display: flex !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+}
+
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.profile-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.profile-text p {
+    font-size: 13px;
+    opacity: .9;
+}
+
+.sidebar.collapsed .profile-box {
+    justify-content: center;
+    padding: 20px 10px;
+}
+
+.sidebar.collapsed .avatar {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+}
+
+.sidebar.collapsed .profile-text,
+.sidebar.collapsed .menu li a span,
+.sidebar.collapsed .menu li .menu-link span,
+.sidebar.collapsed .menu li .menu-link .arrow-hover {
+    display: none;
+}
+
+.sidebar.collapsed .menu li a,
+.sidebar.collapsed .menu li .menu-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+}
+/* ==========================================================================
+   BACKLIGHT OVERLAY & PROFILE POPUP MELAYANG (FIXED & SINKRON)
+   ========================================================================== */
+
+/* Wajib pastikan pembungkusnya relative agar absolute di bawahnya paten */
+.profile-wrapper {
+    position: relative !important;
+}
+
+#overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    z-index: 9998 !important; 
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#overlay.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   PROFILE POPUP
+   ========================================================================== */
+
+.profile-popup{
+    position:fixed;
+    top:25px;
+    left:265px;
+
+    width:300px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+        0 20px 40px rgba(15,23,42,.12);
+
+    z-index:10001;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateX(-15px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s;
+}
+
+.profile-popup.show{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:translateX(0) !important;
+}
+
+/* HEADER */
+
+.popup-profile-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding-bottom:16px;
+
+    border-bottom:1px solid var(--border);
+
+    margin-bottom:16px;
+}
+
+.avatar.small{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+    overflow:hidden;
+
+    border:2px solid #DBEAFE;
+}
+
+.profile-text-popup h4{
+    color:var(--text);
+
+    font-size:15px;
+    font-weight:700;
+
+    margin-bottom:3px;
+}
+
+.profile-text-popup p{
+    color:var(--soft);
+    font-size:12px;
+}
+
+/* INFO AKADEMIK */
+
+.popup-academic-info{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    margin-bottom:14px;
+}
+
+.academic-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#F8FAFC;
+
+    border:1px solid #EEF2F7;
+}
+
+.academic-item i{
+    width:18px;
+
+    color:var(--primary);
+
+    text-align:center;
+
+    margin-top:2px;
+}
+
+.academic-item div{
+    display:flex;
+    flex-direction:column;
+}
+
+.academic-item small{
+    font-size:11px;
+    color:var(--soft);
+    margin-bottom:3px;
+}
+
+.academic-item span{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.status-active{
+    color:#16A34A !important;
+}
+
+/* MENU */
+
+.popup-menu-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.popup-menu-list a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#2D3748 !important;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:.2s;
+}
+
+.popup-menu-list a i{
+    color:#4A5568 !important;
+    width:20px;
+    text-align:center;
+    font-size:14px;
+}
+
+.popup-menu-list a:hover{
+    background:#F3F4F6;
+}
+
+/* LOGOUT */
+
+.popup-logout{
+    margin-top:14px;
+    padding-top:14px;
+
+    border-top:1px solid var(--border);
+}
+
+.popup-logout a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#DC2626 !important;
+
+    font-size:13px;
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.popup-logout a i{
+    color:#DC2626 !important;
+    width:20px;
+    text-align:center;
+}
+
+.popup-logout a:hover{
+    background:#FEF2F2;
+}
+
+/* ==========================================================================
+   MENU UTAMA NAVIGASI SIDEBAR
+   ========================================================================== */
+.menu {
+    list-style: none;
+    padding: 18px 12px;
+}
+
+.menu li {
+    margin-bottom: 6px;
+    position: relative;
+}
+
+.menu li a,
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    transition: .25s;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu li a:hover,
+.menu-link:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.menu-dropdown.active .menu-link,
+.menu li.active a {
+    background: rgba(255, 255, 255, .18) !important;
+    border-left: 4px solid #FFD54A !important;
+}
+
+.menu li a i,
+.menu-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.arrow-hover {
+    margin-left: auto;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.menu-dropdown.active .arrow-hover {
+    transform: rotate(90deg);
+}
+
+.dropdown-aksi {
+    position: absolute !important; /* Wajib absolute agar keluar dari aliran baris menu utama */
+    z-index: 100001 !important;
+    top: 0;
+    left: 105%;
+    width: 310px;
+    background: white;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.15);
+    border: 1px solid var(--border);
+    display: none;
+}
+
+.menu-dropdown.active .dropdown-aksi {
+    display: block !important;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active-submenu {
+    background: #F8FAFC;
+}
+
+.dropdown-item.active-submenu h4 {
+    color: var(--primary) !important;
+}
+
+.dropdown-item i {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #EFF6FF;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.item-text h4 {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.item-text p {
+    color: var(--soft);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. HEADER & HEADER-LEFT CONTROLS
+   ========================================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.toggle-btn {
+    background: white;
+    border: 1px solid var(--border);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+.toggle-btn:hover {
+    background: #F8FAFC;
+    transform: scale(1.03);
+}
+
+.header-left h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.5px;
+}
+
+.header-left p {
+    font-size: 14px;
+    color: var(--soft);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   6. CARD HEADER CONTROLS (Judul & Filter Sejajar)
+   ========================================================================== */
+.card-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.card-inner-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Jarak teks label dengan dropdown select */
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.filter-group select {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background-color: var(--white);
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 180px;
+}
+
+.filter-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(21, 101, 184, 0.15);
+}
+
+/* ==========================================================================
+   7. GRID SUMMARY / RINGKASAN KOTAK PRESENSI (Ramping & Satu Baris)
+   ========================================================================== */
+
+
+/* Grid kotak agar berbagi ruang secara adil */
+.summary-presensi-grid {
+    display: flex;
+    gap: 16px;
+    flex: 3; /* Grid mengambil 3 bagian ruang */
+}
+
+/* KUNCI: Membuat kotak item memiliki lebar yang sama dengan dropdown */
+.s-presensi-item {
+    flex: 1; /* Semua kotak berbagi ruang yang sama */
+    height: 56px; 
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.semester-readonly{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+
+    padding: 10px 16px;
+    width: 200px;
+
+    color: #334155;
+    font-weight: 600;
+
+    cursor: default;
+}
+
+/* Dropdown Semester agar memiliki porsi lebar yang sama */
+.semester-filter {
+    flex: 1; /* Memberikan porsi yang sama dengan satu kotak status */
+}
+
+.semester-filter select {
+    width: 100%;
+    height: 56px; 
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    font-weight: 600;
+    background: #fff;
+    cursor: pointer;
+}
+
+.s-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+    margin-left: 8px; /* Tambahkan ini: Menggeser tulisan ke kanan */
+}
+
+/* Mengatur teks agar tampil rapi */
+.s-info small {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #94A3B8;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+}
+
+.s-info h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1E293B;
+    margin: 0;
+}
+
+.s-info .pertemuan {
+    font-size: 10px;
+    font-weight: 500;
+    color: #64748B;
+    margin-left: 2px;
+}
+
+/* Gaya Dropdown agar sejajar tinggi dengan kotak */
+.semester-filter select {
+    height: 56px; 
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E293B;
+    cursor: pointer;
+    width: 100%; /* Atau berikan lebar tetap yang sama dengan kotak status */
+}
+
+/* 7. Warna Border & Icon */
+.izin { border-left: 5px solid #F59E0B; }
+.izin .s-icon { background: #FEF3C7; color: #F59E0B; }
+
+.sakit { border-left: 5px solid #3B82F6; }
+.sakit .s-icon { background: #DBEAFE; color: #3B82F6; }
+
+.s-presensi-item.alpa{
+    border-left: 5px solid #EF4444 !important;
+}
+
+/* Opsional: Jika ingin ikon lebih menempel ke border kiri */
+.s-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-left: 4px; /* Tambahkan sedikit margin agar ikon tidak terlalu nempel ke border kiri */
+}
+
+.izin .s-icon { background: #FEF3C7; color: #F59E0B; }
+.sakit .s-icon { background: #DBEAFE; color: #3B82F6; }
+.alpa .s-icon { background: #FEE2E2; color: #EF4444; }
+
+
+
+@media (max-width: 576px) {
+.card-container {
+    display: grid;
+    /* Kita definisikan area agar layout terkunci */
+    grid-template-areas: 
+        "title filter"
+        "grid grid";
+    grid-template-columns: 1fr auto; /* Judul kiri, Filter kanan */
+    gap: 20px;
+    align-items: center;
+}
+}
+
+.card-content-header {
+    grid-area: title;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Jika ingin Filter Semester ditaruh sejajar dengan deretan kotak */
+/* Kita buat wrapper baru */
+.summary-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   8. FILTER SECTION
+   ========================================================================== */
+.filter-section {
+    margin-bottom: 25px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.filter-group select {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background-color: var(--white);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.filter-group select:focus {
+    border-color: var(--primary);
+}
+
+/* ========================================================================== 
+   TABEL DATA PRESENSI
+   ========================================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow: visible !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* Meratakan isi sel tabel secara vertikal dan horizontal */
+/* Pastikan header tabel tidak memotong teks */
+.table-responsive table th {
+    white-space: nowrap; /* Memaksa teks agar tidak turun ke baris baru */
+    padding: 12px 10px;  /* Memberi ruang agar teks tidak terlalu mepet */
+    text-align: center;
+}
+
+/* Opsional: Jika ingin memberi ruang sedikit lebih lega untuk kolom Kode MK */
+.table-responsive table th:nth-child(2) {
+    min-width: 100px; /* Menambah lebar minimum kolom Kode MK */
+}
+
+/* Memastikan tombol/input di kolom terakhir tetap rapi di tengah */
+.table-responsive table td:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 14px;
+}
+
+tr,
+td,
+th {
+    overflow: visible !important;
+}
+
+td {
+    position: relative;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #334155;
+}
+
+.presensi-action-box {
+    position: relative;
+    overflow: visible !important;
+    z-index: 999;
+}
+
+.form-presensi-mandiri {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: visible;
+}
+
+.select-presensi {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Penting */
+.main-content {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    overflow-x: hidden;
+}
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.status-aman {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status-bahaya {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        z-index: 99999;
+        transition: left 0.3s ease;
+    }
+    .sidebar.show-mobile {
+        left: 0;
+    }
+    .main-content {
+        padding: 20px;
+    }
+    .header-left h2 {
+        font-size: 20px;
+    }
+}
+
+/* ===============================
+   PRESENSI DROPDOWN FIX
+   =============================== */
+
+.presensi-action-box{
+    width: 230px;
+    height: 46px;
+    margin: auto;
+
+    display:flex;
+    align-items:center;
+
+    background:#F8FAFC;
+    border:1px solid #CBD5E1;
+    border-radius:12px;
+
+    overflow:hidden;
+}
+
+.presensi-action-box.locked{
+    width:230px;
+    height:46px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:#F8FAFC;
+    border:1px solid #CBD5E1;
+    border-radius:12px;
+
+    color:#64748B;
+    font-weight:500;
+}
+
+.form-presensi-mandiri{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    padding:0;
+    margin:0;
+}
+
+.form-presensi-mandiri select,
+.select-presensi,
+#pilihKehadiran{
+    flex:1;
+    height:100%;
+
+    border:none !important;
+    outline:none !important;
+    box-shadow:none !important;
+
+    background-color:transparent !important;
+
+    padding:0 14px;
+
+    font-size:14px;
+    font-weight:600;
+    color:#334155;
+
+    cursor:pointer;
+
+    appearance:auto;
+    -webkit-appearance:menulist;
+    -moz-appearance:menulist;
+}
+
+.btn-submit-presensi{
+    width:34px;
+    height:34px;
+    margin-right:5px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#2563EB;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.btn-submit-presensi:hover{
+    background:#1D4ED8;
+}
+
+/* HADIR */
+.s-presensi-item.hadir{
+    border-left: 5px solid #10B981 !important;
+}
+
+.s-presensi-item.hadir .s-icon{
+    background: #D1FAE5 !important;
+    color: #10B981 !important;
+}
+
+/* IZIN */
+.s-presensi-item.izin{
+    border-left: 5px solid #F59E0B !important;
+}
+
+.s-presensi-item.izin .s-icon{
+    background: #FEF3C7 !important;
+    color: #F59E0B !important;
+}
+
+/* SAKIT */
+.s-presensi-item.sakit{
+    border-left: 5px solid #3B82F6 !important;
+}
+
+.s-presensi-item.sakit .s-icon{
+    background: #DBEAFE !important;
+    color: #3B82F6 !important;
+}
+
+/* ALPHA */
+.s-presensi-item.alpa,
+.s-presensi-item.alpha{
+    border-left: 5px solid #EF4444 !important;
+}
+
+.s-presensi-item.alpa .s-icon,
+.s-presensi-item.alpha .s-icon{
+    background: #FEE2E2 !important;
+    color: #EF4444 !important;
+}
+/* ==========================================================================
+   12. STYLING MODAL DETAIL MATA KULIAH & GRID SYSTEM
+   ========================================================================== */
+.detail-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Class pemicu dari JavaScript */
+.detail-modal-overlay.modal-show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.detail-modal-box {
+    background: var(--white);
+    width: 100%;
+    max-width: 550px;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.detail-modal-overlay.modal-show .detail-modal-box {
+    transform: scale(1);
+}
+
+/* Tombol Close Silang */
+.close-detail-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--soft);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-detail-btn:hover {
+    color: var(--danger);
+}
+
+/* Komponen Konten di Dalam Modal */
+.modal-header {
+    margin-bottom: 25px;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 8px;
+}
+
+.badge-info {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+.modal-section-row {
+    margin-bottom: 22px;
+}
+
+.section-border-top {
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+}
+
+.modal-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-section-title i {
+    color: var(--primary);
+}
+
+.detail-item small {
+    display: block;
+    font-size: 11px;
+    color: var(--soft);
+    margin-bottom: 4px;
+}
+
+.detail-item p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.nama-dosen {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--primary) !important;
+}
+
+.badge-offline {
+    background: #FFEDD5;
+    color: #C2410C;
+}
+
+/* LAYOUT GRID UTAMA UNTUK KOLOM */
+.grid-tiga-kolom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.grid-four-kolom, 
+.grid-empat-kolom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Desain Box Presensi Mini Angka Kotak-Kotak */
+.box-presensi-mini {
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.box-presensi-mini small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.box-presensi-mini p {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* Styling untuk warna teks pada pilihan */
+.text-hadir { color: #16A34A; font-weight: bold; } /* Hijau */
+.text-izin { color: #CA8A04; font-weight: bold; }  /* Kuning */
+.text-sakit { color: #2563EB; font-weight: bold; } /* Biru */
+.text-alpha { color: #DC2626; font-weight: bold; }  /* Merah */
+
+/* Styling dasar box */
+#pilihKehadiran {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    font-weight: 600;
+    transition: all 0.3s ease; /* Transisi halus */
+}
+
+/* Kelas warna dinamis */
+.bg-hadir { border-color: #16A34A !important; color: #16A34A; background-color: #F0FDF4; }
+.bg-izin { border-color: #CA8A04 !important; color: #CA8A04; background-color: #FEFCE8; }
+.bg-sakit { border-color: #2563EB !important; color: #2563EB; background-color: #EFF6FF; }
+.bg-alpha { border-color: #DC2626 !important; color: #DC2626; background-color: #FEF2F2; }
+
+/* Responsive Modal di HP */
+@media (max-width: 576px) {
+    .detail-modal-box {
+        width: 90%;
+        padding: 20px;
+    }
+    .grid-tiga-kolom {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .grid-empat-kolom {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================
+   CSS DETAIL MATA KULIAH (GAYA DASHBOARD UTAMA)
+   ========================================================== */
+
+/* 1. HAPUS BORDER PUTIH TEBAL */
+.detail-container {
+    background: transparent; /* Transparan agar menyatu dengan background utama */
+    padding: 0;
+    box-shadow: none;        /* Hilangkan shadow agar rata dengan desain utama */
+    max-width: 100%;
+}
+
+/* 2. HEADER DETAIL - Disesuaikan dengan Header Dashboard */
+.detail-header-custom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 3. SUMMARY CARDS - Samakan dengan Style Utama */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card-item {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+}
+/* 4. TABEL RIWAYAT - Gunakan Style Dashboard Utama */
+.table-responsive-custom {
+    background: #ffffff;
+    border-radius: 16px !important; /* Paksa pembungkus luar melengkung bulat */
+    border: 1px solid #e2e8f0;
+    padding: 0; /* Ubah dari 5px jadi 0 agar menempel pas di lengkungan */
+    overflow: hidden !important; /* WAJIB: Memotong paksa semua sudut kotak di dalamnya agar ikut bulat */
+}
+
+.tabel-riwayat {
+    width: 100%;
+    border-collapse: separate !important; /* KUNCI UTAMA */
+    border-spacing: 0 !important;        /* KUNCI UTAMA */
+    background: #ffffff;
+}
+
+.tabel-riwayat th {
+    background-color: var(--primary) !important; /* Menggunakan warna biru utama (#1565B8) */
+    color: #ffffff !important;                   /* Mengubah teks menjadi putih agar kontras */
+    font-weight: 700;
+    padding: 18px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary);
+}
+
+/* Penyelaras untuk Table Responsive Umum */
+.table-responsive table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.table-responsive table th {
+    white-space: nowrap; 
+    padding: 12px 10px;  
+    text-align: center;
+    background-color: var(--primary) !important; 
+    color: #ffffff !important;                   
+}
+
+/* Membuat sudut kiri atas header melengkung sempurna */
+.tabel-riwayat th:first-child,
+.table-responsive table th:first-child {
+    border-top-left-radius: 16px !important; /* Samakan dengan border-radius pembungkus */
+}
+
+/* Membuat sudut kanan atas header melengkung sempurna */
+.tabel-riwayat th:last-child,
+.table-responsive table th:last-child {
+    border-top-right-radius: 16px !important; /* Samakan dengan border-radius pembungkus */
+}
+
+.tabel-riwayat tbody tr:hover {
+    background-color: #EFF6FF; /* Warna biru sangat muda (slate/blue-50) */
+    transition: background-color 0.2s ease;
+}
+
+.tabel-riwayat td {
+    padding: 18px 20px;
+    text-align: center;
+    border-top: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+/* Tambahkan warna pada status di tabel */
+.status-hadir { color: #10b981; font-weight: 600; }
+.status-sakit { color: #3b82f6; font-weight: 600; }
+.status-alpha { color: #ef4444; font-weight: 600; }
+
+/* ==========================================================================
+   LAYOUT DETAIL MATA KULIAH - VERSI BERSIH & MENYATU
+   ========================================================================== */
+
+/* 1. KONTENER UTAMA (Transparan agar menyatu dengan background dashboard) */
+.detail-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: transparent;
+    padding: 0;
+}
+
+/* 2. HEADER & TOMBOL */
+.detail-header-wrapper {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 3. GRID SUMMARY (Status Presensi) */
+.summary-presensi-container {
+    display: flex;
+    flex-wrap: wrap; /* Agar responsif ke bawah jika layar sempit */
+    gap: 16px;
+    width: 100%;
+}
+
+.s-presensi-item {
+    flex: 1;
+    min-width: 200px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+
+.s-icon {
+    width: 30px !important; /* Ikon jadi lebih proporsional */
+    height: 30px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+}
+
+.s-info h4 {
+    font-size: 12px !important; /* Dikecilkan sedikit */
+}
+
+.s-info small {
+    font-size: 9px !important;
+}
+
+/* 2. TABEL RIWAYAT (Lebih Ramping) */
+.tabel-riwayat th, .tabel-riwayat td {
+    padding: 12px 10px !important; /* Padding diperkecil agar tabel tidak terlalu tinggi */
+    font-size: 13px !important;    /* Font tabel diperkecil agar lebih profesional */
+}
+
+/* 3. JUDUL HALAMAN */
+.detail-header h1 {
+    font-size: 20px !important; /* Lebih kompak dibanding 24px */
+}
+
+/* 4. WARNA STATUS (Sama seperti dashboard utama) */
+.hadir { border-left: 6px solid #10B981; }
+.hadir .s-icon { background: #d1fae5; color: #10b981; }
+
+.izin { border-left: 6px solid #f59e0b; }
+.izin .s-icon { background: #fef3c7; color: #f59e0b; }
+
+.sakit { border-left: 6px solid #3b82f6; }
+.sakit .s-icon { background: #dbeafe; color: #3b82f6; }
+
+.alpha { border-left: 6px solid #ef4444; }
+.alpha .s-icon { background: #fee2e2; color: #ef4444; }
+
+/* 5. TABEL RIWAYAT (Latar Biru Muda) */
+/* Cari class pembungkus tabel kamu, contoh: */
+.tabel-riwayat-wrapper, 
+.table-responsive {
+    overflow: visible !important; /* Ubah dari hidden ke visible */
+}
+
+.tabel-riwayat {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabel-riwayat tr {
+    position: static !important; /* Penting! Jangan buat TR menjadi relative */
+}
+
+.tabel-riwayat th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    padding: 18px;
+    text-align: center;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.tabel-riwayat td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+/* ==========================================================================
+   SPACING & LAYOUT REFINEMENT (Memberi Ruang agar Tidak Sesak)
+   ========================================================================== */
+
+/* 1. Tambahkan margin-bottom pada header agar tidak menempel ke bawah */
+.detail-header-wrapper {
+    margin-bottom: 30px; /* Jarak antara Header dan Konten di bawahnya */
+}
+
+/* 2. Beri jarak lebih lega pada container kartu status */
+.summary-presensi-container {
+    margin-bottom: 35px !important; /* Jarak antara Kartu Status dan Tabel */
+    gap: 24px !important; /* Jarak antar kotak status */
+}
+
+/* 3. Membuat kartu status lebih proporsional dengan padding */
+.s-presensi-item {
+    padding: 16px 20px !important; /* Padding dalam kotak agar teks tidak mepet */
+    height: auto !important; /* Biarkan tinggi menyesuaikan konten */
+    min-height: 65px;
+}
+
+/* 4. Beri jarak pada teks di dalam kotak status agar lebih lega */
+.s-info {
+    margin-left: 15px !important; /* Jarak antara ikon dan teks */
+}
+
+/* 5. Tabel: Beri ruang di bagian header tabel */
+.tabel-riwayat th {
+    padding: 20px 16px !important; /* Header tabel lebih tinggi/lega */
+}
+
+.tabel-riwayat td {
+    padding: 18px 16px !important; /* Baris tabel lebih longgar */
+}
+
+/* 6. Tambahkan margin pada container utama agar tidak menempel ke sisi layar */
+.detail-container {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================
+   PENYESUAIAN JARAK (SPACING)
+   ========================================================== */
+
+/* 1. Berikan margin-bottom pada bagian yang berisi Nama MK dan Kelas */
+.detail-header-wrapper {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px; /* TAMBAHKAN INI: Jarak ke kotak di bawahnya */
+}
+
+/* 2. Opsional: Jika teks "Kelas: 4E" adalah elemen terpisah, beri margin di bawahnya */
+.detail-header-wrapper p {
+    margin-bottom: 20px; /* Jarak spesifik antara "Kelas: 4E" dan deretan box */
+}
+
+/* ==========================================================================
+   11. MODAL PRESENSI SUCCESS (VERSI ANTI-BLOKIR)
+   ========================================================================== */
+.absen-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    
+    /* PENGGANTI display: none; */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* KUNCI UTAMA: Agar tabel di bawahnya tetap bisa diklik */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* CLASS INI YANG AKAN DIPANGGIL OLEH JAVASCRIPT */
+.absen-modal-overlay.modal-show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; /* Kembalikan fungsi klik pada modal */
+}
+
+.absen-modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    /* Animasi popIn tetap aman digunakan di sini */
+    animation: popIn 0.3s ease forwards; 
+}
+
+.absen-modal-icon {
+    width: 60px;
+    height: 60px;
+    background: #DCFCE7;
+    color: #16A34A;
+    font-size: 28px;
+    
+    /* PENGATURAN KUNCI UTAMA AGAR DI TENGAH SEMPURNA */
+    display: inline-flex !important;  /* Menggunakan inline-flex agar lebih stabil */
+    align-items: center !important;     /* Tengah secara vertikal */
+    justify-content: center !important;  /* Tengah secara horizontal */
+    line-height: 1 !important;          /* Membuang spasi kosong bawaan teks font */
+    
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+}
+
+/* Tambahan opsional untuk memastikan ikon di dalamnya tidak punya margin aneh */
+.absen-modal-icon i {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.absen-modal-box h3 { font-size: 20px; margin-bottom: 10px; color: #111827; }
+.absen-modal-box p { font-size: 14px; color: #64748B; margin-bottom: 20px; }
+
+.absen-modal-btn {
+    background: #16A34A; /* Sesuaikan dengan warna primer web kamu */
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.popup-presensi{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+}
+
+.popup-presensi.show{
+    display:flex;
+}
+
+.popup-presensi-box{
+    width:350px;
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    text-align:center;
+}
+
+.popup-presensi-box i{
+    font-size:55px;
+    color:#22C55E;
+    margin-bottom:15px;
+}
+
+.popup-presensi-box h3{
+    margin-bottom:10px;
+}
+
+.popup-presensi-box button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563EB;
+    color:white;
+    cursor:pointer;
+}
+
+/* ==========================================================================
+   F. STYLE DESAIN KOMPONEN TUGAS KULIAH
+   ========================================================================== */
+.btn-kembali-tugas {
+    margin-bottom: 20px;
+    background-color: #f3f4f6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #1e293b;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.btn-kembali-tugas:hover {
+    background-color: #e5e7eb;
+}
+
+.tugas-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Card Styling Kiri & Kanan */
+.tugas-card-info, .tugas-card-upload {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box;
+}
+
+.tugas-card-info h3 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.tugas-card-info h4 {
+    font-size: 14px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.badge-jenis-tugas {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* Tabel Meta Data Tugas */
+.tugas-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+.tugas-meta-table td {
+    padding: 6px 0;
+}
+
+.tugas-meta-table td:first-child {
+    width: 35%;
+}
+
+.text-deadline {
+    font-weight: 600;
+    color: #b91c1c;
+}
+
+.text-sisa-waktu {
+    font-weight: 600;
+    color: #d97706;
+}
+
+.tugas-divider {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 16px 0;
+}
+
+#tugas-deskripsi {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.link-lampiran-soal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0284c7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Sisi Kanan: Dropzone & Upload Form */
+.tugas-card-upload h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.dropzone-area-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dropzone-area-box:hover {
+    border-color: #0284c7;
+    background-color: #f0f9ff;
+}
+
+.dropzone-area-box i {
+    font-size: 40px;
+    color: #0284c7;
+    margin-bottom: 12px;
+}
+
+.dropzone-area-box h4 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.dropzone-area-box p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+#nama-file-pilihan {
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #16a34a;
+}
+
+/* Form Input & Button */
+.input-catatan-group {
+    margin-top: 16px;
+}
+
+.input-catatan-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.input-catatan-group textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.btn-submit-tugas {
+    width: 100%;
+    margin-top: 16px;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.btn-submit-tugas:hover {
+    background-color: #0369a1;
+}
+
+.badge-tabel-tugas {
+    display: flex;
+    flex-direction: column; /* ikon di atas */
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    padding: 0;
+    margin: 0;
+
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.badge-tabel-tugas i {
+    font-size: 14px; /* sesuaikan dengan ikon Materi */
+    margin-bottom: 3px;
+}
+
+.badge-tabel-tugas span,
+.badge-tabel-tugas {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   G. PERBAIKAN LAYOUT SINKRON (ANTI-GEPENG & ANTI-TABRAKAN)
+   ========================================================================== */
+/* Memaksa Kotak Presensi Mini Kembali Proporsional dan Tidak Mengempis */
+.s-presensi-item {
+    display: flex !important;
+    align-items: center !important;
+    padding: 16px 20px !important;
+    height: 65px !important; /* Mengunci tinggi ideal kotak */
+    min-width: 160px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+/* Memperbaiki kolom pengumpulan presensi mandiri di tabel utama agar tidak bertabrakan */
+.kolom-aksi-presensi-utama {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-width: 190px !important; /* Ruang horizontal mutlak agar select & tombol sejajar */
+}
+

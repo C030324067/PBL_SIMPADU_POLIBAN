@@ -1,0 +1,1224 @@
+:root{
+    --primary:#1565B8;
+    --white:#ffffff;
+    --bg:#F5F7FA;
+    --text:#111827;
+    --soft:#6B7280;
+    --border:#E5E7EB;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Manrope',sans-serif;
+}
+
+body{
+    background:var(--bg);
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    background:var(--primary);
+    color:white;
+    transition:0.3s ease;
+    overflow:visible;
+    position:relative;
+}
+
+/* Sidebar collapse */
+.sidebar.collapsed{
+    width:110px;
+}
+
+/* Profile */
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:25px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    position:relative;
+    z-index:100001;
+}
+
+/* Saat collapse profile center */
+.sidebar.collapsed .profile-box{
+    justify-content:center;
+    padding:20px 10px;
+}
+
+.sidebar.collapsed .avatar{
+    width:55px;
+    height:55px;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.sidebar.collapsed .profile-text{
+    display:none;
+}
+
+.sidebar.collapsed .menu li a span,
+.sidebar.collapsed .menu li .menu-link span,
+.sidebar.collapsed .menu li .menu-link .arrow-hover {
+    display:none;
+}
+
+.sidebar.collapsed .menu li a,
+.sidebar.collapsed .menu li .menu-link{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px 0;
+}
+
+.avatar{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:white;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
+.profile-text h4{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:3px;
+}
+
+.profile-text p{
+    font-size:13px;
+    opacity:.9;
+}
+
+/* Profile clickable */
+.profile-box{
+    cursor:pointer;
+}
+
+.profile-wrapper{
+    position:relative;
+}
+
+/* ==========================================================================
+   BACKLIGHT / OVERLAY HITAM TRANSPARAN
+   ========================================================================== */
+#overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    z-index:9998;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#overlay.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   PROFILE POPUP
+   ========================================================================== */
+
+.profile-popup{
+    position:fixed;
+    top:25px;
+    left:265px;
+
+    width:300px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+        0 20px 40px rgba(15,23,42,.12);
+
+    z-index:10001;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateX(-15px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s;
+}
+
+.profile-popup.show{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:translateX(0) !important;
+}
+
+/* HEADER */
+
+.popup-profile-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding-bottom:16px;
+
+    border-bottom:1px solid var(--border);
+
+    margin-bottom:16px;
+}
+
+.avatar.small{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+    overflow:hidden;
+
+    border:2px solid #DBEAFE;
+}
+
+.profile-text-popup h4{
+    color:var(--text);
+
+    font-size:15px;
+    font-weight:700;
+
+    margin-bottom:3px;
+}
+
+.profile-text-popup p{
+    color:var(--soft);
+    font-size:12px;
+}
+
+/* INFO AKADEMIK */
+
+.popup-academic-info{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    margin-bottom:14px;
+}
+
+.academic-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#F8FAFC;
+
+    border:1px solid #EEF2F7;
+}
+
+.academic-item i{
+    width:18px;
+
+    color:var(--primary);
+
+    text-align:center;
+
+    margin-top:2px;
+}
+
+.academic-item div{
+    display:flex;
+    flex-direction:column;
+}
+
+.academic-item small{
+    font-size:11px;
+    color:var(--soft);
+    margin-bottom:3px;
+}
+
+.academic-item span{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.status-active{
+    color:#16A34A !important;
+}
+
+/* MENU */
+
+.popup-menu-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.popup-menu-list a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#2D3748 !important;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:.2s;
+}
+
+.popup-menu-list a i{
+    color:#4A5568 !important;
+    width:20px;
+    text-align:center;
+    font-size:14px;
+}
+
+.popup-menu-list a:hover{
+    background:#F3F4F6;
+}
+
+/* LOGOUT */
+
+.popup-logout{
+    margin-top:14px;
+    padding-top:14px;
+
+    border-top:1px solid var(--border);
+}
+
+.popup-logout a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#DC2626 !important;
+
+    font-size:13px;
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.popup-logout a i{
+    color:#DC2626 !important;
+    width:20px;
+    text-align:center;
+}
+
+.popup-logout a:hover{
+    background:#FEF2F2;
+}
+/* =========================
+   MENU
+========================= */
+.menu{
+    list-style:none;
+    padding:18px 12px;
+}
+
+.menu li{
+    margin-bottom:6px;
+    position:relative;
+}
+
+.menu li a,
+.menu-link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    cursor:pointer;
+    transition:.25s;
+    font-size:14px;
+    font-weight:600;
+}
+
+.menu li a:hover,
+.menu-link:hover{
+    background:rgba(255,255,255,.1);
+}
+
+.menu li.active a{
+    background:rgba(255,255,255,.18);
+    border-left:4px solid #FFD54A;
+}
+
+.menu li a i,
+.menu-link i{
+    width:20px;
+    text-align:center;
+}
+
+.arrow-hover{
+    margin-left:auto;
+    font-size:11px;
+    transition:.3s;
+}
+
+.menu-dropdown.active .arrow-hover{
+    transform:rotate(90deg);
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+.dropdown-aksi{
+    position:absolute;
+    top:0;
+    left:102%;
+    width:310px;
+    background:white;
+    border-radius:16px;
+    padding:10px;
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(10px);
+    transition:.25s ease;
+    z-index:999;
+}
+
+.menu-dropdown.active .dropdown-aksi{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0);
+}
+
+.dropdown-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:13px;
+    border-radius:12px;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.dropdown-item:hover{
+    background:#F8FAFC;
+}
+
+.dropdown-item i{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:#EFF6FF;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    flex-shrink:0;
+}
+
+.item-text h4{
+    color:var(--text);
+    font-size:13px;
+    margin-bottom:4px;
+}
+
+.item-text p{
+    color:var(--soft);
+    font-size:11px;
+    line-height:1.5;
+}
+
+
+/* Main */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: 0.3s ease;
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+/* Header kiri (toggle + welcome) */
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.header-left h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.5px;
+}
+
+.header-left p {
+    font-size: 14px;
+    color: var(--soft);
+    margin-top: 2px;
+}
+
+/* Toggle button */
+.toggle-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    transition:.3s;
+}
+
+.toggle-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card i{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:13px;
+    color:var(--soft);
+}
+
+.card h3 a{
+    color: var(--text);   /* atau ganti sesuai warna */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.card h3 a:hover{
+    color: var(--primary);
+}
+
+/* Schedule */
+.schedule-section{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+}
+
+.schedule-title h3{
+    margin-bottom:5px;
+}
+
+.schedule-title p{
+    color:var(--soft);
+    margin-bottom:20px;
+}
+
+/* Accordion header */
+.schedule-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+.schedule-header h3{
+    margin-bottom:5px;
+}
+
+.schedule-header p{
+    font-size:14px;
+    color:var(--soft);
+}
+
+/* Arrow */
+.arrow{
+    transition:0.3s;
+}
+
+.arrow.rotate{
+    transform:rotate(180deg);
+}
+
+/* Accordion content */
+.schedule-content{
+    display:none;
+}
+
+.schedule-content.show{
+    display:block;
+}
+
+/* Date box */
+.date-box{
+    background:#F9FAFB;
+    padding:14px;
+    border-radius:8px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+/* Schedule card */
+.schedule-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.schedule-card h4{
+    margin-bottom:20px;
+}
+
+/* Grid */
+.schedule-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.schedule-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+}
+
+/* =========================
+   DROPDOWN AKADEMIK HOVER
+========================= */
+
+/* Wrapper akademik */
+.menu-dropdown{
+    position:relative;
+}
+
+/* Link akademik */
+.menu-link.akademik-hover{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    width:100%;
+}
+
+/* Hover akademik */
+.menu-link.akademik-hover:hover{
+    background:rgba(255,255,255,0.14);
+}
+
+/* Arrow akademik */
+.arrow-hover{
+    margin-left:auto;
+    transition:.3s ease;
+}
+
+/* Rotate arrow */
+.menu-dropdown.active .arrow-hover{
+    transform:rotate(90deg);
+}
+
+/* Popup dropdown akademik */
+.dropdown-aksi{
+    position:absolute;
+    top:0;
+    left:235px; /* keluar pas di samping sidebar */
+    width:330px;
+    background:white;
+    border-radius:18px;
+    padding:14px;
+    border:1px solid var(--border);
+    box-shadow:0 20px 45px rgba(0,0,0,0.15);
+    display:none;
+    z-index:999;
+}
+
+/* Show dropdown saat hover */
+.menu-dropdown.active .dropdown-aksi{
+    display:block;
+}
+
+/* Item dropdown */
+.dropdown-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    text-decoration:none;
+    padding:14px;
+    border-radius:12px;
+    transition:.25s;
+}
+
+/* Hover item */
+.dropdown-item:hover{
+    background:#F9FAFB;
+}
+
+/* Icon item */
+.dropdown-item i{
+    font-size:18px;
+    color:var(--primary);
+    margin-top:4px;
+    min-width:20px;
+}
+
+/* Text item */
+.item-text h4{
+    font-size:14px;
+    color:var(--text);
+    margin-bottom:4px;
+    font-weight:700;
+}
+
+.item-text p{
+    font-size:12px;
+    color:var(--soft);
+    line-height:1.5;
+}
+
+/* Saat sidebar collapse */
+.sidebar.collapsed .dropdown-aksi{
+    left:100px;
+}
+
+/* Saat sidebar collapse, sembunyikan text akademik */
+.sidebar.collapsed .menu-link.akademik-hover span{
+    display:none;
+}
+
+/* Center icon akademik saat collapse */
+.sidebar.collapsed .menu-link.akademik-hover{
+    justify-content:center;
+    padding:16px;
+}
+
+/* Sembunyikan arrow akademik saat collapse */
+.sidebar.collapsed .menu-link.akademik-hover .arrow-hover{
+    display:none;
+}
+
+.sidebar.collapsed .menu-link.akademik-hover i:first-child{
+    margin:0;
+    font-size:17px;
+}
+
+/* Dropdown Tingkat Akhir */
+.dropdown-akhir{
+    top:0;
+    left:235px;
+    width:330px;
+}
+
+/* Hover menu tingkat akhir */
+.tingkatakhir-hover{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    width:100%;
+}
+
+.tingkatakhir-hover:hover{
+    background:rgba(255,255,255,0.14);
+}
+
+/* Collapse mode */
+.sidebar.collapsed .tingkatakhir-hover span{
+    display:none;
+}
+
+.sidebar.collapsed .tingkatakhir-hover .arrow-hover{
+    display:none;
+}
+
+.sidebar.collapsed .tingkatakhir-hover{
+    justify-content:center;
+    padding:16px;
+}
+
+/* Dropdown Hasil Studi */
+.dropdown-hasil{
+    top:0;
+    left:235px;
+    width:330px;
+}
+
+/* Hover menu hasil studi */
+.hasilstudi-hover{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    width:100%;
+}
+
+.hasilstudi-hover:hover{
+    background:rgba(255,255,255,0.14);
+}
+
+/* Collapse mode */
+.sidebar.collapsed .hasilstudi-hover span{
+    display:none;
+}
+
+.sidebar.collapsed .hasilstudi-hover .arrow-hover{
+    display:none;
+}
+
+.sidebar.collapsed .hasilstudi-hover{
+    justify-content:center;
+    padding:16px;
+}
+/* Semester */
+.semester-box{
+    background:white;
+    padding:15px 20px;
+    border-radius:10px;
+    border:1px solid var(--border);
+}
+
+.semester-box small{
+    color:var(--soft);
+}
+
+
+/* ==========================================================================
+   INFO BOX MAHASISWA (RINGKAS & PROPORSIONAL)
+   ========================================================================== */
+.info-box {
+    background: #EBF3FC; 
+    border: 1px solid #CBDDF2;
+    padding: 25px 30px; /* Diperluas sedikit agar isi di dalamnya tidak sesak */
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 16px 80px; /* Jarak antar baris info dan kolom kiri-kanan */
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 35px; /* KUNCI: Memberikan jarak renggang yang pas menuju ke filter/tabel di bawahnya */
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Penyesuaian teks di dalam info-box */
+.info-item small {
+    width: 150px; 
+    color: #1D4ED8; 
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0; /* Reset margin bawaan */
+    flex-shrink: 0;
+}
+
+.info-item p {
+    margin: 0; 
+    color: #334155; 
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   FILTER SECTION (PERIODE DROPDOWN)
+   ========================================================================== */
+.filter-section {
+    margin-top: 5px;       /* Mengimbangi margin-bottom milik info-box */
+    margin-bottom: 25px;   /* Memberikan jarak sebelum masuk ke area tabel utama */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-section label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.filter-section select {
+    padding: 8px 32px 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; /* Menghilangkan panah bawaan browser agar seragam */
+    transition: border-color 0.2s;
+}
+
+.filter-section select:focus {
+    border-color: var(--primary);
+}
+
+
+/* ==========================================================================
+   TABLE DESIGN & FIX TEXT NOT BOLD (MODERN ELEGAN)
+   ========================================================================== */
+.table-container {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    overflow: hidden; 
+    width: 100%;
+    margin-top: 5px; /* Jarak aman tambahan dari elemen filter di atasnya */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header Tabel (Biru Utama) */
+thead {
+    background: #1D5CB4;
+}
+
+th {
+    color: var(--white);
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600; /* Tebal untuk penanda kolom */
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Isi / Baris Tabel */
+td {
+    padding: 16px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #334155;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Efek Zebras / Baris Belang-Belang */
+tbody tr:nth-child(even) {
+    background: #F8FAFC;
+}
+
+/* Efek Sorot saat Kursor di atas Baris */
+tbody tr:hover {
+    background: #F1F5F9 !important;
+}
+
+/* ==========================================================================
+   BAGIAN 2: MENGHILANGKAN TEXT BOLD PADA TABEL UTAMA (FIX)
+   ========================================================================== */
+/* Memastikan seluruh teks di baris tabel (Kode MK, Nama, dll.) tidak tebal */
+.table-container table tbody tr td,
+.table-container table tbody tr td *,
+.table-container table tbody tr td strong,
+.table-container table tbody tr td span {
+    font-weight: 500 !important; /* Mengunci bobot ke tingkat Medium/Normal */
+}
+
+/* Styling Tombol Aksi di Kolom Tabel */
+.btn-detail {
+    background-color: #0284C7;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease;
+}
+.btn-detail:hover {
+    background-color: #0369a1;
+}
+
+/* Pastikan overlay membungkus dengan benar */
+.modal-detail-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Box utama modal */
+.modal-detail-box {
+    background: #fff;
+    width: 90%;
+    max-width: 500px;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Pastikan section di dalam modal tertata rapi */
+.detail-section {
+    margin-bottom: 20px;
+}
+
+/* Grid untuk Jadwal (3 kolom) */
+.jadwal-baris-kesamping {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* Grid untuk Presensi (4 kolom) */
+.presensi-baris-kesamping {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Card item agar seragam */
+.detail-item {
+    background: #F9FAFB;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+}
+
+.detail-item small {
+    display: block;
+    font-size: 10px;
+    color: #6B7280;
+    margin-bottom: 4px;
+}
+
+.detail-item p {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #94A3B8;
+    cursor: pointer;
+    z-index: 10001; /* Pastikan lebih tinggi dari elemen lain */
+    position: relative;
+    padding: 10px;
+}
+
+.close-modal-btn:hover {
+    color: #334155;
+}
+.modal-detail-overlay.show .modal-detail-box { transform: scale(1); }
+
+/* Bagian Header Modal */
+.modal-detail-header {
+    background: #F8FAFC; padding: 20px 24px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+}
+.badge-mk {
+    background: #E0F2FE; color: #0369A1;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+}
+.modal-detail-header h3 { font-size: 16px; color: #1E293B; margin-top: 4px; font-weight: 700; }
+.close-modal-btn { background: none; border: none; font-size: 24px; color: #94A3B8; cursor: pointer; }
+.close-modal-btn:hover { color: #64748B; }
+
+/* Bagian Body Modal */
+.modal-detail-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.detail-section h4 { font-size: 12px; color: #64748B; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.detail-item small { display: block; font-size: 11px; color: #94A3B8; margin-bottom: 2px; }
+.detail-item p { font-size: 13px; color: #334155; font-weight: 600; }
+
+/* Status Badge */
+.badge-status-class { padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.badge-status-class.offline { background: #DCFCE7; color: #15803D; }
+.badge-status-class.online { background: #FEF3C7; color: #B45309; }
+
+/* Layout grid pembungkus card presensi */
+/* ==========================================================================
+   BAGIAN 1: MENYAMAKAN UKURAN FONT PRESENSI DENGAN JADWAL (Simpel & Normal)
+   ========================================================================== */
+
+/* Layout grid pembungkus card presensi */
+.presensi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Base style untuk masing-masing card presensi (Monokrom) */
+.presensi-box {
+    background-color: #F8FAFC; 
+    border: 1px solid #E2E8F0; 
+    border-left: 3px solid #64748B; 
+    border-radius: 8px; 
+    padding: 8px 4px; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pengaturan Angka Presensi (Disamakan dengan ukuran teks jadwal: 13px, Tidak Bold) */
+.presensi-box h3 {
+    font-size: 13px;
+    font-weight: 600; /* Menggunakan bobot sedang, tidak terlalu tebal */
+    color: #334155; /* Warna teks disamakan dengan isi jadwal */
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Pengaturan Teks "Pertemuan" (Disamakan dengan font kecil jadwal: 11px) */
+.presensi-box p {
+    font-size: 11px;
+    font-weight: 500;
+    color: #94A3B8; /* Warna abu-abu halus seperti label kecil di jadwal */
+    margin: 1px 0 3px 0;
+}
+
+/* Keterangan Status di Paling Bawah (Disamakan dengan teks isi jadwal: 13px) */
+.presensi-box small {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155; 
+    background: none; /* Menghilangkan background badge biar polosan biasa */
+    padding: 0;
+    width: auto;
+    display: inline-block;
+}
+
+/* Mengatur seksi jadwal berjejer rata ke samping dalam satu baris */
+.jadwal-baris-kesamping {
+    display: grid;
+    /* Kolom 1 dan 2 berukuran sama, kolom 3 sedikit lebih lebar untuk nama ruangan */
+    grid-template-columns: 1fr 1fr 1.2fr; 
+    gap: 16px;
+    margin-top: 4px;
+    align-items: flex-start;
+}
+
+/* Memastikan teks ruangan tetap mengalir memanjang ke samping */
+#modalRuang {
+    white-space: nowrap; 
+}
+
+
+/* ==========================================================================
+   BAGIAN 2: MENGHILANGKAN TEXT BOLD PADA TABEL UTAMA
+   ========================================================================== */
+
+/* Memastikan teks di dalam td (termasuk Kode MK) tidak menggunakan text bold */
+.table-container table tbody tr edit,
+.table-container table tbody tr td,
+.table-container table tbody tr td strong {
+    font-weight: 500 !important; /* Mengubah teks menjadi normal/medium */
+}

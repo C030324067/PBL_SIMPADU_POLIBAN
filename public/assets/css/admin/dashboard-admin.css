@@ -1,0 +1,918 @@
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: #F8FAFC;
+    color: #334155;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   LAYOUT SIDEBAR & MAIN CONTENT
+   ========================================================================== */
+.sidebar{
+    width:260px;
+    background-color:#1E6091;
+    color:#FFFFFF;
+
+    display:flex;
+    flex-direction:column;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    height:100vh;
+    overflow-y:auto;
+
+    z-index:1000;
+    transition:all .3s ease;
+}
+
+.sidebar.collapsed{
+    width:95px;
+}
+
+/* Sidebar normal */
+.sidebar{
+    width:260px;
+    transition:.3s ease;
+}
+
+/* Sidebar kecil */
+.sidebar.collapsed{
+    width:95px;
+}
+
+/* Sembunyikan tulisan menu */
+.sidebar.collapsed .menu span,
+.sidebar.collapsed .profile-text{
+    display:none;
+}
+
+/* Tengah-kan icon */
+.sidebar.collapsed .menu li a{
+    justify-content:center;
+}
+
+.sidebar.collapsed .profile-box{
+    justify-content:center;
+}
+
+/* Sidebar collapse */
+.sidebar.collapsed .profile-box{
+    justify-content:center;
+    padding:20px 0;
+}
+
+/* Sembunyikan semua teks profile */
+.sidebar.collapsed .profile-text{
+    display:none !important;
+}
+
+/* Tengah-kan logo */
+.sidebar.collapsed .avatar{
+    width:60px;
+    height:60px;
+    margin:0 auto;
+}
+
+.sidebar.collapsed .profile-box{
+    padding:15px 0;
+}
+
+/* Wrapper logo */
+.sidebar.collapsed .logo-wrapper{
+    justify-content:center;
+    padding:20px 0;
+}
+
+/* Sembunyikan tulisan */
+.sidebar.collapsed .logo-text{
+    display:none !important;
+}
+
+/* Logo tetap di tengah */
+.sidebar.collapsed .logo-img{
+    margin:0 auto;
+    display:block;
+}
+
+/* Hilangkan gap */
+.sidebar.collapsed .logo-wrapper{
+    gap:0 !important;
+}
+
+.logo-wrapper {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text h3 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo-text p {
+    font-size: 11px;
+    color: #93C5FD;
+}
+.menu {
+    list-style: none;
+    padding: 20px 0;
+}
+
+.menu li a {
+    display: flex !important;         /* DIPAKSA: Agar ikon & teks sejajar horizontal */
+    align-items: center !important;    /* DIPAKSA: Agar rata tengah vertikal */
+    gap: 15px !important;              /* DIPAKSA: Mengunci spasi 15px */
+    padding: 14px 24px;
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+/* Biar kotak ikonnya punya lebar tetap, sehingga teks menunya sejajar vertikal */
+.menu li a i {
+    width: 20px !important;
+    text-align: center !important;
+}
+
+.menu li:hover a, .menu li.active a {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+.main-content{
+    flex-grow:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+
+    margin-left:260px; /* sama dengan lebar sidebar */
+}
+
+.content-wrapper {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.header {
+    background-color: #FFFFFF;
+    border-bottom: 2px solid #3B82F6;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toggle-btn {
+    background: #F1F5F9;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: #334155;
+}
+
+.title-area h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1E293B;
+}
+
+.title-area p {
+    font-size: 12px;
+    color: #64748B;
+}
+
+/* Admin Profile Box */
+.admin-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.admin-avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #E2E8F0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #475569;
+}
+
+.admin-text h4 {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-text p {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.arrow-profile {
+    font-size: 12px;
+    color: #64748B;
+}
+/* 1. KOTAK UTAMA DROPDOWN (KONDISI AWAL: WAJIB DISEMBUNYIKAN) */
+.admin-profile-wrapper {
+    position: relative; 
+    display: inline-block; /* Menjaga ukuran pas membungkus tombol profil */
+}
+
+.profile-dropdown-menu {
+    display: none; /* KUNCI UTAMA: Biar pas halaman dibuka, popup-nya ga langsung nongol */
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    width: 220px;
+    padding: 8px;
+    border: 1px solid #E2E8F0;
+    z-index: 999;
+}
+
+/* 2. KONDISI KETIKA JAVASCRIPT MENAMBAHKAN CLASS .show (POPUP MUNCUL) */
+.profile-dropdown-menu.show {
+    display: block !important; /* Memaksa popup muncul ke layar saat diklik */
+}
+
+/* Styling Pendukung Informasi Akun (Header Dropdown) */
+.dropdown-header-profile {
+    padding: 12px 16px;
+    text-align: left;
+}
+
+.dropdown-header-profile h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #1E293B;
+    font-weight: 700;
+}
+
+.dropdown-header-profile p {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #64748B;
+    word-break: break-all;
+}
+
+/* Label Badge Role */
+.badge-role {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Garis Pembatas Tipis */
+.dropdown-divider {
+    border: 0;
+    border-top: 1px solid #F1F5F9;
+    margin: 6px 0;
+}
+
+/* Tombol Keluar / Logout Merah */
+.btn-logout-dropdown {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 16px;
+    color: #EF4444 !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Efek Hover Tombol Keluar */
+.btn-logout-dropdown:hover {
+    background-color: #FEE2E2 !important;
+    color: #DC2626 !important;
+}
+/* ==========================================================================
+   STATISTIC CARDS STYLE
+   ========================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* Ganti '.stat-icon' dengan nama class pembungkus ikon di proyekmu */
+.stat-icon {
+    width: 56px;          /* Tentukan lebar tetap (wajib sama dengan height) */
+    height: 56px;         /* Tentukan tinggi tetap (wajib sama dengan width) */
+    border-radius: 50%;   /* Membuat bentuk bulat sempurna */
+    
+    /* KUNCI UTAMA ANTI-LONJONG: */
+    flex-shrink: 0;       /* Mencegah flexbox menciutkan/membuat ikon jadi oval */
+    
+    /* Untuk membuat posisi icon pas di tengah-tengah bulatan: */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Contoh warna background pastel (opsional, sesuaikan dengan tema) */
+    background-color: #eef2ff; 
+    color: #4f46e5;
+    font-size: 24px;      /* Ukuran icon di dalam bulatan */
+}
+
+.card-total .stat-icon { background-color: #EEF2F6; color: #4F46E5; }
+.card-active .stat-icon { background-color: #DCFCE7; color: #16A34A; }
+.card-inactive .stat-icon { background-color: #FEE2E2; color: #DC2626; }
+.card-leave .stat-icon { background-color: #FEF3C7; color: #D97706; }
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.stat-info h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1E293B;
+    margin: 2px 0;
+}
+
+.stat-unit {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+/* ==========================================================================
+   TABLE CARD & UI ELEMENTS
+   ========================================================================== */
+.table-container-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.table-card-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 20px;
+}
+
+.table-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 320px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #3B82F6;
+}
+
+/* Table Style */
+.responsive-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-admin-custom {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table-admin-custom thead th {
+    background-color: #FFFFFF;
+    color: #475569;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 14px 16px;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+.table-admin-custom tbody tr {
+    transition: background-color 0.15s;
+}
+
+.table-admin-custom td:nth-child(5),
+.table-admin-custom th:nth-child(5){
+    width: 140px;
+    min-width: 140px;
+    white-space: nowrap;
+}
+
+.table-admin-custom tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+.table-admin-custom tbody tr td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13.5px;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.table-admin-custom td:nth-child(5),
+.table-admin-custom th:nth-child(5){
+    text-align: center;
+}
+
+.table-admin-custom td:nth-child(5){
+    vertical-align: middle;
+}
+
+/* Mengetengahkan teks header dan isi data khusus pada kolom Semester (kolom ke-4) */
+.table-admin-custom thead th:nth-child(4),
+.table-admin-custom tbody tr td:nth-child(4) {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+/* Status Badges */
+.badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 16px;
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.status-aktif {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status-nonaktif {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.status-cuti {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+/* ==========================================================================
+   DESAIN ACTION BUTTON AKSI (MATA BULAT SESUAI GAMBAR CONTOH)
+   ========================================================================== */
+.table-admin-custom tbody tr td:last-child {
+    text-align: center;
+}
+
+.btn-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 40px;
+    background-color: #EFF4F9; 
+    color: #1E293B;
+    border: none;
+    border-radius: 16px; 
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-action:hover {
+    background-color: #E2EBF4;
+    transform: scale(1.05);
+}
+
+/* Pagination Footer */
+.table-footer-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-pag-arrow {
+    width: 32px;
+    height: 32px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #64748B;
+}
+
+.btn-pag-arrow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pag-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-num {
+    width: 32px;
+    height: 32px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+}
+
+.page-num.active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border-color: #2563EB;
+}
+
+.pag-dots {
+    color: #64748B;
+    font-size: 13px;
+    padding: 0 4px;
+}
+
+/* ==========================================================================
+   MODAL POPUP STYLES
+   ========================================================================== */
+.modal {
+    display: none; /* Sembunyikan pertama kali */
+    position: fixed;
+    z-index: 9999; /* Pastikan berada di paling depan */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6); /* Backdrop gelap transparan */
+    backdrop-filter: blur(4px); /* Efek blur di belakang popup */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Class active saat modal ditampilkan via JS */
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    background-color: #F8FAFC;
+    padding: 18px 24px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #94A3B8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #64748B;
+}
+
+.modal-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.detail-label {
+    font-size: 13px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.detail-value {
+    font-size: 14px;
+    color: #1E293B;
+    font-weight: 600;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    background-color: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-close-footer {
+    background-color: #64748B;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-close-footer:hover {
+    background-color: #475569;
+}
+
+/* ==========================================
+   DROPDOWN LOGOUT PROFILE
+========================================== */
+
+.admin-profile-wrapper{
+    position: relative;
+}
+
+.admin-profile-popup{
+    position: absolute;
+    top: 115%;
+    right: 0;
+    width: 180px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    padding: 8px;
+    display: none;
+    z-index: 1000;
+    animation: fadeDropdown .2s ease;
+}
+
+.admin-profile-popup.show{
+    display: block;
+}
+
+.popup-logout-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    color: #EF4444;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.popup-logout-item:hover{
+    background: #FEF2F2;
+}
+
+@keyframes fadeDropdown{
+    from{
+        opacity:0;
+        transform:translateY(-8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================================================================
+   POPUP MODAL KONFIRMASI HAPUS MAHASISWA (BARU)
+   ========================================================================== */
+.custom-modal-backdrop {
+    display: none; /* Disembunyikan dulu secara default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6); /* Latar belakang hitam transparan */
+    backdrop-filter: blur(4px); /* Efek blur estetik pada background */
+    z-index: 99999 !important; /* Paling depan di atas sidebar & table */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kotak Box Popup Modal Tengah */
+.custom-modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: modalPopUpIn 0.2s ease-out;
+}
+
+/* Ikon Tanda Seru / Peringatan Bahaya */
+.custom-modal-icon {
+    font-size: 48px;
+    color: #EF4444; /* Warna Merah */
+    margin-bottom: 15px;
+}
+
+.custom-modal-box h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #1E293B;
+    font-weight: 700;
+}
+
+.custom-modal-box p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Flexbox untuk Tombol Aksi */
+.custom-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Desain Tombol Batal */
+.btn-modal-cancel {
+    background-color: #F1F5F9;
+    color: #475569;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+.btn-modal-cancel:hover { 
+    background-color: #E2E8F0; 
+}
+
+/* Desain Tombol Ya, Hapus */
+.btn-modal-confirm {
+    background-color: #EF4444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+.btn-modal-confirm:hover { 
+    background-color: #DC2626; 
+}
+
+/* Animasi Memantul Halus Saat Muncul */
+@keyframes modalPopUpIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

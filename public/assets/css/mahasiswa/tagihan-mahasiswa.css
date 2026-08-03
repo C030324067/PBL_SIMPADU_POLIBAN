@@ -1,0 +1,842 @@
+/* ==========================================================================
+   1. ROOT & RESET
+   ========================================================================== */
+:root {
+    --primary: #1565B8;
+    --primary-dark: #0F4F91;
+    --white: #ffffff;
+    --bg: #F3F6FB;
+    --text: #111827;
+    --soft: #64748B;
+    --border: #E2E8F0;
+    --accent: #FFD54A;
+    --success: #22C55E;
+    --danger: #EF4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    display: flex; /* Biar sidebar dan main-content otomatis sejajar ke kanan */
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   2. LAYOUT APLIKASI
+   ========================================================================== */
+.container,
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 35px;
+    min-width: 0; /* Mencegah layout patah saat sidebar mengecil */
+    transition: all 0.3s ease; /* KUNCI UTAMA: Biar box konten ikut membesar mulus mengikuti gerak sidebar */
+}
+
+/* ==========================================================================
+   3. SIDEBAR STYLING
+   ========================================================================== */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease; /* Efek transisi halus saat buka-tutup */
+    flex-shrink: 0;
+}
+
+/* Kotak Profil Utama di Sidebar */
+.profile-wrapper {
+    position: relative; /* Kunci koordinat untuk popup profil */
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 28px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    cursor: pointer;
+    transition: all 0.3s ease; /* Tambahkan transisi di sini agar pengecilan padding mulus */
+}
+
+.profile-box:hover {
+    background: rgba(255, 255, 255, .05);
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: all 0.3s ease; /* KUNCI: Supaya pengecilan lingkaran foto profil halus */
+}
+
+.profile-text h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    white-space: nowrap; /* Mencegah teks turun kebawah pas sidebar gerak */
+}
+
+.profile-text p {
+    font-size: 13px;
+    opacity: .85;
+}
+
+/* ==========================================================================
+   LOGIKA KETIKA SIDEBAR DITUTUP (.collapsed) - UKURAN LEBIH LONGGAR
+   ========================================================================== */
+.sidebar.collapsed {
+    width: 95px;      /* Ubah dari 80px ke 95px agar area menu tetap lega */
+    min-width: 95px;  /* Samakan nilai min-width-nya */
+}
+
+/* Sembunyikan teks & panah di dalam sidebar pas collapsed */
+.sidebar.collapsed .profile-text,
+.sidebar.collapsed .menu span,
+.sidebar.collapsed .arrow-hover {
+    display: none;
+}
+
+/* Sesuaikan padding kotak profil agar posisi avatar benar-benar seimbang */
+.sidebar.collapsed .profile-box {
+    padding: 24px 10px; 
+    justify-content: center;
+}
+
+/* Ukuran avatar saat menciut (tetap dipertahankan seimbang) */
+.sidebar.collapsed .avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+}
+
+/* Menu saat sidebar collapsed */
+.sidebar.collapsed .menu li a{
+    justify-content: center;
+    padding: 16px 0;
+}
+
+/* Icon benar-benar di tengah */
+.sidebar.collapsed .menu li a i{
+    margin:0;
+    width:auto;
+    font-size:18px;
+}
+
+/* Menu aktif tetap simetris */
+.sidebar.collapsed .menu li.active a{
+    width: 50px;
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+/* List Menu Navigasi */
+.menu {
+    list-style: none;
+    padding: 18px 14px;
+}
+
+.menu li {
+    margin-bottom: 8px;
+}
+
+.menu a, .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    color: white;
+    text-decoration: none;
+    border-radius: 14px;
+    transition: .25s;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu a:hover, .menu-link:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+.menu li.active > a, 
+.menu li.active > .menu-link {
+    background: rgba(255, 255, 255, .16);
+    border-left: 4px solid var(--accent);
+}
+
+.menu i {
+    min-width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.arrow-hover {
+    margin-left: auto;
+    transition: .3s ease;
+}
+
+
+/* ==========================================================================
+   BACKLIGHT / OVERLAY HITAM TRANSPARAN
+   ========================================================================== */
+#overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    z-index:9998;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#overlay.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   PROFILE POPUP
+   ========================================================================== */
+
+.profile-popup{
+    position:fixed;
+    top:25px;
+    left:265px;
+
+    width:300px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+        0 20px 40px rgba(15,23,42,.12);
+
+    z-index:10001;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateX(-15px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s;
+}
+
+.profile-popup.show{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:translateX(0) !important;
+}
+
+/* HEADER */
+
+.popup-profile-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding-bottom:16px;
+
+    border-bottom:1px solid var(--border);
+
+    margin-bottom:16px;
+}
+
+.avatar.small{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+    overflow:hidden;
+
+    border:2px solid #DBEAFE;
+}
+
+.profile-text-popup h4{
+    color:var(--text);
+
+    font-size:15px;
+    font-weight:700;
+
+    margin-bottom:3px;
+}
+
+.profile-text-popup p{
+    color:var(--soft);
+    font-size:12px;
+}
+
+/* INFO AKADEMIK */
+
+.popup-academic-info{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    margin-bottom:14px;
+}
+
+.academic-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#F8FAFC;
+
+    border:1px solid #EEF2F7;
+}
+
+.academic-item i{
+    width:18px;
+
+    color:var(--primary);
+
+    text-align:center;
+
+    margin-top:2px;
+}
+
+.academic-item div{
+    display:flex;
+    flex-direction:column;
+}
+
+.academic-item small{
+    font-size:11px;
+    color:var(--soft);
+    margin-bottom:3px;
+}
+
+.academic-item span{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.status-active{
+    color:#16A34A !important;
+}
+
+/* MENU */
+
+.popup-menu-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.popup-menu-list a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#2D3748 !important;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:.2s;
+}
+
+.popup-menu-list a i{
+    color:#4A5568 !important;
+    width:20px;
+    text-align:center;
+    font-size:14px;
+}
+
+.popup-menu-list a:hover{
+    background:#F3F4F6;
+}
+
+/* LOGOUT */
+
+.popup-logout{
+    margin-top:14px;
+    padding-top:14px;
+
+    border-top:1px solid var(--border);
+}
+
+.popup-logout a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:12px;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    color:#DC2626 !important;
+
+    font-size:13px;
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.popup-logout a i{
+    color:#DC2626 !important;
+    width:20px;
+    text-align:center;
+}
+
+.popup-logout a:hover{
+    background:#FEF2F2;
+}
+
+/* ================= MENU ================= */
+.menu{
+    list-style:none;
+    margin-top:20px;
+    padding:0 12px;
+}
+
+.menu li{
+    margin-bottom:8px;
+    position:relative;
+}
+
+.menu li a,
+.menu-link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    text-decoration:none;
+    color:white;
+    border-radius:12px;
+    transition:.3s;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+}
+
+.menu-link:hover,
+.menu li a:hover{
+    background:rgba(255,255,255,.1);
+}
+
+.menu li.active a{
+    background:rgba(255,255,255,.18);
+    border-left:4px solid #FFD54A;
+}
+
+.menu li a i,
+.menu-link i{
+    width:20px;
+    text-align:center;
+}
+
+.arrow-hover{
+    margin-left:auto;
+    font-size:11px;
+    transition:.3s;
+}
+
+.menu-dropdown.active .arrow-hover{
+    transform:rotate(90deg);
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+.dropdown-aksi{
+    position:absolute;
+    top:0;
+    left:102%;
+    width:310px;
+    background:white;
+    border-radius:16px;
+    padding:10px;
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(10px);
+    transition:.25s ease;
+    z-index:999;
+}
+
+.menu-dropdown.active .dropdown-aksi{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0);
+}
+
+.dropdown-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:13px;
+    border-radius:12px;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.dropdown-item:hover{
+    background:#F8FAFC;
+}
+
+.dropdown-item i{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:#EFF6FF;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    flex-shrink:0;
+}
+
+.item-text h4{
+    color:var(--text);
+    font-size:13px;
+    margin-bottom:4px;
+}
+
+.item-text p{
+    color:var(--soft);
+    font-size:11px;
+    line-height:1.5;
+}
+
+/* ==========================================================================
+   6. BREADCRUMB & UTILITY
+   ========================================================================== */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--soft);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.btn-toggle-sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+.btn-toggle-sidebar:hover {
+    background: #F8FAFC;
+    transform: scale(1.05);
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #0F172A;
+}
+
+/* ==========================================================================
+   7. BILLING LAYOUT & CARDS (PEMBARUAN STRUKTUR INVOICE)
+   ========================================================================== */
+.billing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 24px;
+    margin-top: 10px;
+}
+
+.billing-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, .04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.billing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+}
+
+/* Bagian Atas Kartu (Info Mahasiswa & Badge Jalur) */
+.billing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #F1F5F9;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+
+.student-info h4 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.student-info p {
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Desain Badge Status Jalur Kuliah */
+.badge {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-beasiswa {
+    background: #ECFDF5; /* Hijau Soft */
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+.badge-reguler {
+    background: #F1F5F9; /* Abu-abu Soft */
+    color: var(--soft);
+    border: 1px solid var(--border);
+}
+
+/* Bagian Rincian Item Tagihan */
+.billing-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.bill-label {
+    font-weight: 500;
+    color: var(--soft);
+}
+
+.bill-value {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Khusus Baris Pemotongan Dana Beasiswa */
+.discount-row {
+    background: #FEF2F2; /* Merah soft */
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-top: 4px;
+    border: 1px solid #FEE2E2;
+}
+
+.discount-row .bill-label {
+    color: var(--danger);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.discount-row .bill-value {
+    color: var(--danger);
+    font-weight: 800;
+}
+
+/* Bagian Bawah Kartu (Total & Aksi/Status) */
+.billing-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px dashed var(--border);
+    padding-top: 18px;
+    gap: 15px;
+}
+
+.total-area span {
+    display: block;
+    font-size: 12px;
+    color: var(--soft);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.total-area h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.total-area h3.text-danger {
+    color: var(--danger); /* Merah jika harus bayar mandiri */
+}
+
+/* Label Status Terbayar Beasiswa */
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-lunas {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Desain Tombol Konfirmasi Pembayaran bawaan kamu */
+.billing-footer .btn-bayar-utama {
+    width: auto;
+    padding: 10px 18px;
+    font-size: 13px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.billing-footer .btn-bayar-utama:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(21, 101, 184, .25);
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (RESPONSIVE DESIGN)
+   ========================================================================== */
+@media(max-width: 1000px) {
+    .billing-grid {
+        grid-template-columns: 1fr; /* Stack kebawah pas tablet/layar medium */
+    }
+}
+
+@media(max-width: 768px) {
+    body {
+        display: block;
+        overflow: auto;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .sidebar.collapsed {
+        width: 100%;
+    }
+    .main-content {
+        margin-left: 0;
+        height: auto;
+        padding: 20px;
+    }
+    .profile-popup {
+        left: 20px;
+        top: 95px;
+        width: 90%;
+    }
+    .page-title {
+        font-size: 26px;
+    }
+    /* Setelan responsive khusus footer kartu tagihan agar tidak menabrak */
+    .billing-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .billing-footer .btn-bayar-utama,
+    .status-badge {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+    }
+}
+
+.billing-grid{
+    width:100% !important;
+}
+
+.billing-card{
+    width:100% !important;
+    max-width:none !important;
+}
